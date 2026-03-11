@@ -4,13 +4,204 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing Plans</title>
-    <link rel="stylesheet" href="https://geistfont.vercel.app/geist.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background-color: #f9fafb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      .cards-container {
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        width: 100%;
+        max-width: 960px;
+      }
+
+      .card {
+        background-color: #ffffff;
+        border-radius: 20px;
+        padding: 32px 28px;
+        width: 320px;
+        max-width: 100%;
+        flex: 1 1 280px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        transition:
+          box-shadow 0.2s ease,
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .card:hover {
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+        border-color: #d1d5db;
+        transform: translateY(-4px);
+      }
+
+      .card-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #111827;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+
+      .card-price {
+        font-size: 18px;
+        font-weight: 500;
+        color: #111827;
+        margin-bottom: 16px;
+      }
+
+      .card-content {
+        margin-bottom: 0;
+      }
+
+      .includes-text {
+        font-size: 16px;
+        color: #374151;
+        margin-bottom: 16px;
+      }
+
+      .features-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .features-list li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #4b5563;
+      }
+
+      .checkmark {
+        color: #10b981;
+        font-size: 16px;
+        margin-right: 10px;
+        font-weight: 600;
+      }
+
+      .download-button {
+        width: fit-content;
+        border-radius: 999px;
+        padding: 14px 32px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #ffffff;
+        cursor: pointer;
+        background: linear-gradient(90deg, #FF385C 0%, #FF1A75 100%);
+        border: 1px solid #FF1A75;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+        transition:
+          background 0.15s ease,
+          box-shadow 0.15s ease,
+          transform 0.15s ease;
+        margin-top: auto;
+      }
+
+      .download-button:hover {
+        background: linear-gradient(90deg, #FF5674 0%, #FF2C82 100%);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+        transform: translateY(-1px);
+      }
+
+      .download-button:active {
+        background: linear-gradient(90deg, #E92B58 0%, #E01A6A 100%);
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0.3);
+        transform: translateY(0);
+      }
+
+      .download-button.primary {
+        background-color: #4e69ca;
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 14px 24px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        margin-top: auto;
+        width: fit-content;
+      }
+
+      .download-button.primary:hover {
+        background-color: #3e56a0;
+      }
+
+      .download-button.primary:active {
+        background-color: #3e56a0;
+      }
+
+      .download-button.tertiary {
+        background-color: transparent;
+        color: #333;
+        border: none;
+        border-radius: 999px;
+        padding: 14px 24px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        margin-top: auto;
+        width: fit-content;
+      }
+
+      .download-button.tertiary:hover {
+        background-color: #d8d6ce;
+      }
+
+      .download-button.tertiary:active {
+        background-color: #d8d6ce;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          align-items: flex-start;
+        }
+
+        .cards-container {
+          flex-direction: column;
+          max-width: 100%;
+        }
+
+        .card {
+          width: 100%;
+          flex: 1 1 auto;
+        }
+      }
+    </style>
 </head>
 <body>
     <div class="cards-container">
         <div class="card">
-            <h1 class="card-title">Hobby</h1>
+            <h1 class="card-title">Basic</h1>
             <p class="card-price">Free</p>
             <div class="card-content">
                 <p class="includes-text">Includes:</p>
@@ -29,10 +220,10 @@
                     </li>
                 </ul>
             </div>
-            <button class="download-button">Download</button>
+            <button class="download-button tertiary">Download</button>
         </div>
         <div class="card">
-            <h1 class="card-title">Pro</h1>
+            <h1 class="card-title">Professional</h1>
             <p class="card-price">$20/mo.</p>
             <div class="card-content">
                 <p class="includes-text">Everything in Hobby, plus:</p>
@@ -56,6 +247,32 @@
                 </ul>
             </div>
             <button class="download-button">Get Pro</button>
+        </div>
+        <div class="card">
+            <h1 class="card-title">Ultra</h1>
+            <p class="card-price">$40/mo.</p>
+            <div class="card-content">
+                <p class="includes-text">Everything in Pro, plus:</p>
+                <ul class="features-list">
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Unlimited Agent requests
+                    </li>
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Unlimited Tab completions
+                    </li>
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Unlimited Background Agents
+                    </li>
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Unlimited context windows
+                    </li>
+                </ul>
+            </div>
+            <button class="download-button primary">Get Enterprise</button>
         </div>
     </div>
 </body>
